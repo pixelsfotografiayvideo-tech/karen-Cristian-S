@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karen & Cristian — 25.09.2026</title>
+  <meta name="description" content="Estamos por casarnos. Te invitamos a celebrar con nosotros el 25 de Septiembre de 2026." />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --verde:       #4a6741;
+      --verde-claro: #7a9e6f;
+      --verde-suave: #c8d8c2;
+      --crema:       #f7f4ef;
+      --crema-oscura:#ede8df;
+      --marron:      #8b7355;
+      --texto:       #2c2c2c;
+      --blanco:      #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--crema);
+      color: var(--texto);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px 80px;
+      background: var(--crema);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 0%, rgba(74,103,65,.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 80%, rgba(200,216,194,.4) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-monogram {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(90px, 24vw, 160px);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--verde);
+      line-height: .9;
+      letter-spacing: -4px;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp .9s .2s ease forwards;
+    }
+
+    .hero-names {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: clamp(11px, 2.5vw, 14px);
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--verde);
+      margin-bottom: 12px;
+      opacity: 0;
+      animation: fadeUp .9s .4s ease forwards;
+    }
+
+    .hero-ampersand {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(28px, 6vw, 42px);
+      color: var(--marron);
+      margin: 0 10px;
+    }
+
+    .hero-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(13px, 3vw, 16px);
+      font-weight: 400;
+      letter-spacing: .2em;
+      color: var(--marron);
+      margin-bottom: 40px;
+      opacity: 0;
+      animation: fadeUp .9s .5s ease forwards;
+    }
+
+    .divider-leaf {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 auto 40px;
+      width: fit-content;
+      opacity: 0;
+      animation: fadeUp .9s .6s ease forwards;
+    }
+    .divider-leaf::before,
+    .divider-leaf::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 1px;
+      background: var(--verde-claro);
+    }
+    .divider-leaf span {
+      font-size: 18px;
+      color: var(--verde);
+    }
+
+    .hero-tag {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 13px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--verde);
+      background: rgba(74,103,65,.08);
+      border: 1px solid rgba(74,103,65,.2);
+      padding: 8px 22px;
+      border-radius: 40px;
+      margin-bottom: 56px;
+      opacity: 0;
+      animation: fadeUp .9s .7s ease forwards;
+    }
+
+    /* Countdown */
+    .countdown {
+      display: flex;
+      gap: 24px;
+      opacity: 0;
+      animation: fadeUp .9s .85s ease forwards;
+    }
+    .cd-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .cd-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 9vw, 56px);
+      font-weight: 300;
+      color: var(--verde);
+      line-height: 1;
+      min-width: 60px;
+      text-align: center;
+    }
+    .cd-label {
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--marron);
+    }
+    .cd-sep {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      color: var(--verde-claro);
+      line-height: 1.1;
+      align-self: flex-start;
+      padding-top: 6px;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      animation: fadeUp .9s 1.4s ease forwards;
+    }
+    .scroll-cue span {
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--verde-claro);
+    }
+    .scroll-arrow {
+      width: 18px;
+      height: 18px;
+      border-right: 1.5px solid var(--verde-claro);
+      border-bottom: 1.5px solid var(--verde-claro);
+      transform: rotate(45deg);
+      animation: bounce 1.6s infinite;
+    }
+
+    /* ── SECCIONES COMUNES ── */
+    section {
+      padding: 80px 24px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--verde-claro);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 6vw, 38px);
+      font-weight: 400;
+      color: var(--verde);
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .section-body {
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.8;
+      color: #555;
+    }
+
+    .card {
+      background: var(--blanco);
+      border-radius: 20px;
+      padding: 40px 32px;
+      box-shadow: 0 4px 30px rgba(74,103,65,.07);
+    }
+
+    /* ── LUGAR ── */
+    .lugar-card {
+      background: var(--verde);
+      border-radius: 20px;
+      padding: 40px 32px;
+      text-align: center;
+      color: var(--blanco);
+    }
+    .lugar-card .section-label { color: var(--verde-suave); }
+    .lugar-card .section-title { color: var(--blanco); }
+    .lugar-card .section-body  { color: rgba(255,255,255,.8); }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 28px;
+      background: var(--blanco);
+      color: var(--verde);
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 13px 28px;
+      border-radius: 40px;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .map-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+    .map-btn svg { flex-shrink: 0; }
+
+    /* ── TARIFAS ── */
+    .tarifas-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .tarifa-item {
+      background: var(--crema);
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+      border: 1px solid var(--crema-oscura);
+    }
+    .tarifa-item.full { grid-column: span 2; }
+    .tarifa-label {
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--marron);
+      margin-bottom: 6px;
+    }
+    .tarifa-precio {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--verde);
+    }
+
+    /* ── BANCO ── */
+    .banco-card {
+      background: var(--crema-oscura);
+      border-radius: 20px;
+      padding: 32px 28px;
+      margin-top: 28px;
+    }
+    .banco-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(139,115,85,.15);
+      gap: 12px;
+    }
+    .banco-row:last-child { border-bottom: none; }
+    .banco-key {
+      font-size: 11px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--marron);
+      white-space: nowrap;
+    }
+    .banco-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      color: var(--verde);
+      text-align: right;
+      word-break: break-all;
+    }
+
+    /* ── BOTONES ── */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: var(--verde);
+      color: var(--blanco);
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 15px 32px;
+      border-radius: 40px;
+      width: 100%;
+      margin-top: 28px;
+      transition: background .2s, transform .2s, box-shadow .2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #3a5233; transform: translateY(-2px); box-shadow: 0 10px 28px rgba(74,103,65,.28); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: transparent;
+      color: var(--verde);
+      border: 1.5px solid var(--verde);
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 40px;
+      width: 100%;
+      margin-top: 14px;
+      transition: background .2s, color .2s, transform .2s;
+    }
+    .btn-ghost:hover { background: var(--verde); color: var(--blanco); transform: translateY(-2px); }
+
+    /* ── SEPARADORES ── */
+    .sep {
+      text-align: center;
+      margin: 0 auto;
+      padding: 0 24px 72px;
+      max-width: 540px;
+    }
+    .sep-line {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .sep-line::before,
+    .sep-line::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--crema-oscura);
+    }
+    .sep-icon {
+      font-size: 20px;
+      color: var(--verde-claro);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--verde);
+      color: rgba(255,255,255,.7);
+      text-align: center;
+      padding: 56px 24px;
+    }
+    footer .foot-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-style: italic;
+      color: var(--blanco);
+      margin-bottom: 8px;
+      font-weight: 300;
+    }
+    footer .foot-date {
+      font-size: 12px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+    footer small {
+      font-size: 11px;
+      letter-spacing: .1em;
+      opacity: .5;
+    }
+
+    /* ── ANIMACIONES ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: rotate(45deg) translateY(0); }
+      50%       { transform: rotate(45deg) translateY(5px); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── CALENDAR WIDGET ── */
+    .calendar-widget {
+      background: var(--blanco);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 4px 30px rgba(74,103,65,.07);
+      margin-top: 28px;
+      user-select: none;
+    }
+    .cal-header {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--verde);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+    .cal-day-name {
+      font-size: 10px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--marron);
+      padding-bottom: 8px;
+    }
+    .cal-day {
+      padding: 7px 2px;
+      font-size: 13px;
+      color: var(--texto);
+      border-radius: 8px;
+    }
+    .cal-day.empty { }
+    .cal-day.highlight {
+      background: var(--verde);
+      color: var(--blanco);
+      font-weight: 500;
+      border-radius: 50%;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── ADD TO CALENDAR ── */
+    .cal-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .cal-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 40px;
+      width: 100%;
+      transition: transform .2s, box-shadow .2s, background .2s;
+      cursor: pointer;
+      border: none;
+    }
+    .cal-btn-google {
+      background: var(--verde);
+      color: var(--blanco);
+    }
+    .cal-btn-google:hover { background: #3a5233; transform: translateY(-2px); box-shadow: 0 10px 28px rgba(74,103,65,.28); }
+
+    .cal-btn-apple {
+      background: transparent;
+      color: var(--verde);
+      border: 1.5px solid var(--verde);
+    }
+    .cal-btn-apple:hover { background: var(--verde); color: var(--blanco); transform: translateY(-2px); }
+
+    .cal-btn svg { flex-shrink: 0; }
+
+    .cal-btn-label {
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: .1em;
+      color: var(--marron);
+      margin-top: 4px;
+      opacity: .7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero">
+    <div class="hero-monogram">K&amp;C</div>
+    <p class="hero-names">Karen <span class="hero-ampersand">&amp;</span> Cristian</p>
+    <p class="hero-date">☽ &nbsp; 25 · 09 · 2026 &nbsp; ☾</p>
+
+    <div class="divider-leaf"><span>✦</span></div>
+
+    <span class="hero-tag">¡Nos casamos!</span>
+
+    <div class="countdown" id="countdown">
+      <div class="cd-block"><span class="cd-num" id="cd-dias">--</span><span class="cd-label">Días</span></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-block"><span class="cd-num" id="cd-horas">--</span><span class="cd-label">Horas</span></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-block"><span class="cd-num" id="cd-min">--</span><span class="cd-label">Min</span></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-block"><span class="cd-num" id="cd-seg">--</span><span class="cd-label">Seg</span></div>
+    </div>
+
+    <div class="scroll-cue">
+      <span>Deslizá</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ══ FECHA ══ -->
+  <div class="sep reveal"><div class="sep-line"><span class="sep-icon">🌿</span></div></div>
+
+  <section class="reveal" style="padding-top:0">
+    <p class="section-label">La fecha</p>
+    <h2 class="section-title">Septiembre 2026</h2>
+    <p class="section-body">Marcá el día en tu calendario y reservá esa fecha especial para nosotros.</p>
+
+    <div class="calendar-widget">
+      <div class="cal-header">Septiembre 2026</div>
+      <div class="cal-grid">
+        <div class="cal-day-name">D</div>
+        <div class="cal-day-name">L</div>
+        <div class="cal-day-name">M</div>
+        <div class="cal-day-name">M</div>
+        <div class="cal-day-name">J</div>
+        <div class="cal-day-name">V</div>
+        <div class="cal-day-name">S</div>
+        <!-- Sep 2026 starts on Tuesday (index 2) -->
+        <div class="cal-day empty"></div>
+        <div class="cal-day empty"></div>
+        <div class="cal-day">1</div>
+        <div class="cal-day">2</div>
+        <div class="cal-day">3</div>
+        <div class="cal-day">4</div>
+        <div class="cal-day">5</div>
+        <div class="cal-day">6</div>
+        <div class="cal-day">7</div>
+        <div class="cal-day">8</div>
+        <div class="cal-day">9</div>
+        <div class="cal-day">10</div>
+        <div class="cal-day">11</div>
+        <div class="cal-day">12</div>
+        <div class="cal-day">13</div>
+        <div class="cal-day">14</div>
+        <div class="cal-day">15</div>
+        <div class="cal-day">16</div>
+        <div class="cal-day">17</div>
+        <div class="cal-day">18</div>
+        <div class="cal-day">19</div>
+        <div class="cal-day">20</div>
+        <div class="cal-day">21</div>
+        <div class="cal-day">22</div>
+        <div class="cal-day">23</div>
+        <div class="cal-day">24</div>
+        <div class="cal-day highlight">25</div>
+        <div class="cal-day">26</div>
+        <div class="cal-day">27</div>
+        <div class="cal-day">28</div>
+        <div class="cal-day">29</div>
+        <div class="cal-day">30</div>
+        <div class="cal-day empty"></div>
+        <div class="cal-day empty"></div>
+        <div class="cal-day empty"></div>
+      </div>
+    </div>
+
+    <!-- Botones de calendario -->
+    <div class="cal-buttons">
+      <!-- Google Calendar -->
+      <a class="cal-btn cal-btn-google"
+         id="btn-google-cal"
+         href="#"
+         target="_blank"
+         rel="noopener">
+        <!-- Google Calendar icon -->
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="4" width="18" height="17" rx="2" stroke="white" stroke-width="1.8" fill="none"/>
+          <path d="M3 9h18" stroke="white" stroke-width="1.8"/>
+          <path d="M8 2v4M16 2v4" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="7" y="13" width="4" height="4" rx="1" fill="white"/>
+        </svg>
+        Agendar en Google Calendar
+      </a>
+
+      <!-- Apple / iCloud Calendar -->
+      <a class="cal-btn cal-btn-apple"
+         id="btn-apple-cal"
+         href="#"
+         download="boda-karen-cristian.ics">
+        <!-- Apple Calendar icon -->
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="4" width="18" height="17" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/>
+          <path d="M3 9h18" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M8 2v4M16 2v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <text x="12" y="19" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" font-family="sans-serif">25</text>
+        </svg>
+        Agendar en Apple / iCloud
+      </a>
+      <p class="cal-btn-label">📅 Guardá la fecha para que no se te pase</p>
+    </div>
+  </section>
+
+  <!-- ══ LUGAR ══ -->
+  <div class="sep reveal"><div class="sep-line"><span class="sep-icon">🌿</span></div></div>
+
+  <section class="reveal" style="padding-top:0">
+    <div class="lugar-card">
+      <p class="section-label">El lugar</p>
+      <h2 class="section-title">City Espacio</h2>
+      <p class="section-body">Nos vemos ahí para celebrar juntos este día tan especial.</p>
+      <a class="map-btn" href="https://maps.app.goo.gl/xzMVm7fbz43sg6mc8" target="_blank" rel="noopener">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        ¿Cómo llegar?
+      </a>
+    </div>
+  </section>
+
+  <!-- ══ MENÚ ══ -->
+  <div class="sep reveal"><div class="sep-line"><span class="sep-icon">🌿</span></div></div>
+
+  <section class="reveal" style="padding-top:0">
+    <div class="card">
+      <p class="section-label">Menú &amp; Dieta</p>
+      <h2 class="section-title">Elegí tu plato</h2>
+      <p class="section-body">Ayudanos a elegir tu plato y a conocer si tenés alguna restricción alimentaria.</p>
+      <a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLsedform" target="_blank" rel="noopener">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        Completar formulario
+      </a>
+    </div>
+  </section>
+
+  <!-- ══ MÚSICA ══ -->
+  <div class="sep reveal"><div class="sep-line"><span class="sep-icon">🌿</span></div></div>
+
+  <section class="reveal" style="padding-top:0">
+    <div class="card">
+      <p class="section-label">Pista de Baile</p>
+      <h2 class="section-title">¡Que no pares de bailar!</h2>
+      <p class="section-body">Queremos que la fiesta sea perfecta. Sugerí tu canción favorita para escucharla esa noche.</p>
+      <a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdGIIqc0wsq" target="_blank" rel="noopener">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 01-3 3 3 3 0 01-3-3 3 3 0 013-3 3 3 0 013 3zm12-2a3 3 0 01-3 3 3 3 0 01-3-3 3 3 0 013-3 3 3 0 013 3z"/></svg>
+        Sugerir canción
+      </a>
+    </div>
+  </section>
+
+  <!-- ══ TARIFAS ══ -->
+  <div class="sep reveal"><div class="sep-line"><span class="sep-icon">🌿</span></div></div>
+
+  <section class="reveal" style="padding-top:0">
+    <p class="section-label">Valor de la tarjeta</p>
+    <h2 class="section-title">Precio por persona</h2>
+    <div class="tarifas-grid">
+      <div class="tarifa-item">
+        <div class="tarifa-label">Mayores</div>
+        <div class="tarifa-precio">$45.000</div>
+      </div>
+      <div class="tarifa-item">
+        <div class="tarifa-label">Compañeros</div>
+        <div class="tarifa-precio">$34.000</div>
+      </div>
+      <div class="tarifa-item">
+        <div class="tarifa-label">Menores (5–11 años)</div>
+        <div class="tarifa-precio">$23.000</div>
+      </div>
+      <div class="tarifa-item">
+        <div class="tarifa-label">Después de las 12</div>
+        <div class="tarifa-precio">$23.000</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ DATOS BANCARIOS ══ -->
+  <div class="sep reveal"><div class="sep-line"><span class="sep-icon">🌿</span></div></div>
+
+  <section class="reveal" style="padding-top:0">
+    <p class="section-label">Para nosotros lo más importante es tu presencia</p>
+    <h2 class="section-title">Datos bancarios</h2>
+    <p class="section-body">Si quisieras hacernos un regalo, te dejamos nuestros datos.</p>
+    <div class="banco-card">
+      <div class="banco-row">
+        <span class="banco-key">CBU</span>
+        <span class="banco-val">0200382311000001468494</span>
+      </div>
+      <div class="banco-row">
+        <span class="banco-key">Alias</span>
+        <span class="banco-val">karen.cris.26</span>
+      </div>
+      <div class="banco-row">
+        <span class="banco-key">Titular</span>
+        <span class="banco-val">Antonia Vanesa Arrieta</span>
+      </div>
+      <div class="banco-row">
+        <span class="banco-key">Banco</span>
+        <span class="banco-val">BBVA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONFIRMACIÓN ══ -->
+  <div class="sep reveal"><div class="sep-line"><span class="sep-icon">🌿</span></div></div>
+
+  <section class="reveal" style="padding-top:0; padding-bottom: 100px;">
+    <div class="card" style="text-align:center;">
+      <p class="section-label">¡Los esperamos!</p>
+      <h2 class="section-title" style="text-align:center;">Confirmá tu asistencia</h2>
+      <p class="section-body" style="text-align:center;">Por favor confirmar antes del <strong>1 de Marzo 2026</strong>.</p>
+      <a class="btn-primary" href="https://api.whatsapp.com/send?phone=543111111111111&text=%E2%9C%85Hola%20Karen%20y%20Cristian!%20Confirmo%20mi%20asistencia%20a%20su%20boda.%0AMi%20Nombre%20y%20Apellido%20es%3A%20" target="_blank" rel="noopener">
+        <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.116 1.523 5.845L0 24l6.335-1.502A11.935 11.935 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.794 9.794 0 01-4.988-1.362l-.357-.212-3.76.892.947-3.664-.233-.374A9.795 9.795 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+        Confirmar por WhatsApp
+      </a>
+      <a class="btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLsedform" target="_blank" rel="noopener">
+        Completar formulario
+      </a>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <div class="foot-title">Karen &amp; Cristian</div>
+    <div class="foot-date">25 · 09 · 2026</div>
+    <small>Hecho con amor para nuestra Boda 🌿</small>
+  </footer>
+
+  <script>
+    // ── COUNTDOWN ──
+    const target = new Date('2026-09-25T20:00:00');
+    function update() {
+      const now  = new Date();
+      const diff = target - now;
+      if (diff <= 0) {
+        document.getElementById('countdown').innerHTML = '<p style="font-family:Cormorant Garamond,serif;font-size:28px;color:var(--verde);font-style:italic">¡Hoy es el gran día! 🎉</p>';
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cd-dias').textContent  = String(d).padStart(2,'0');
+      document.getElementById('cd-horas').textContent = String(h).padStart(2,'0');
+      document.getElementById('cd-min').textContent   = String(m).padStart(2,'0');
+      document.getElementById('cd-seg').textContent   = String(s).padStart(2,'0');
+    }
+    update();
+    setInterval(update, 1000);
+
+    // ── CALENDAR BUTTONS ──
+    // Datos del evento
+    const EVENT = {
+      title:       'Boda Karen & Cristian 💍',
+      description: 'Boda de Karen y Cristian — By Pixels fotografía y video. ¡Los esperamos para celebrar juntos!',
+      location:    'City Espacio, Córdoba',
+      // 25 sep 2026, 20:00 hs ARG (UTC-3) → 23:00 UTC
+      startUTC:    '20260925T230000Z',
+      endUTC:      '20260926T040000Z',   // aprox. 8 hs de fiesta
+      startLocal:  '20260925T200000',
+      endLocal:    '20260926T010000',
+    };
+
+    // Google Calendar
+    document.getElementById('btn-google-cal').href =
+      'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+      '&text='     + encodeURIComponent(EVENT.title) +
+      '&dates='    + EVENT.startUTC + '/' + EVENT.endUTC +
+      '&details='  + encodeURIComponent(EVENT.description) +
+      '&location=' + encodeURIComponent(EVENT.location) +
+      '&sf=true&output=xml';
+
+    // Apple / iCloud (.ics)
+    document.getElementById('btn-apple-cal').addEventListener('click', function(e) {
+      e.preventDefault();
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//ByPixels//BodaKarenCristian//ES',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        'UID:boda-karen-cristian-2026@bypixels',
+        'DTSTAMP:'    + new Date().toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z',
+        'DTSTART:'    + EVENT.startUTC,
+        'DTEND:'      + EVENT.endUTC,
+        'SUMMARY:'    + EVENT.title,
+        'DESCRIPTION:' + EVENT.description,
+        'LOCATION:'   + EVENT.location,
+        'STATUS:CONFIRMED',
+        'BEGIN:VALARM',
+        'TRIGGER:-P7D',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:¡La boda de Karen y Cristian es en 7 días! 💍',
+        'END:VALARM',
+        'BEGIN:VALARM',
+        'TRIGGER:-P1D',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:¡Mañana es la boda de Karen y Cristian! 🎉',
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url  = URL.createObjectURL(blob);
+      const a    = document.createElement('a');
+      a.href     = url;
+      a.download = 'boda-karen-cristian.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
